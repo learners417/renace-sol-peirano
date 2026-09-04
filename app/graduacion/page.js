@@ -1,5 +1,6 @@
 "use client";
 import { Icon } from "@/components/Icon";
+import { Nav } from "@/components/ui";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -95,6 +96,7 @@ export default function Graduacion() {
         </div>
         <Link href="/mi-camino" className="link center" style={{ display: "block" }}>Volver a mi camino</Link>
       </div>
+      <Nav />
     </div>
   );
 }

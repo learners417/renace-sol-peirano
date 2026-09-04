@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import { Nav } from "@/components/ui";
 import { getUser, getPais } from "@/lib/estado";
 import { conjuga, habla } from "@/lib/voz";
 
@@ -115,6 +116,7 @@ function Practica({ r, pais, onVolver }) {
         </div>
         <p className="tiny">{conjuga(pais, "¿Necesitás hablar?", "¿Necesitas hablar?")} <Link href="/serena" style={{ color: "var(--luna)", fontWeight: 700 }}>{habla(pais, "Serena está acá")}</Link></p>
       </div>
+      <Nav />
     </div>
   );
 }
@@ -153,6 +155,7 @@ export default function Respirar() {
         ))}
       </div>
       <div style={{ height: 30 }} />
+      <Nav />
     </div>
   );
 }

@@ -14,7 +14,7 @@ const DIAS = [
   { d: "3", t: "Práctica", desc: "Tu meditación, con la voz de Sol", ic: "auriculares", c: "#7E6399" },
   { d: "4", t: "Integrar", desc: "Sin pantalla: una consigna en tu vida real", ic: "hoja", c: "#5A9170" },
   { d: "5", t: "Tu cambio", desc: "Registrás lo que ya es distinto", ic: "brillo", c: "#C9A24B" },
-  { d: "6", t: "Cierre", desc: "Tu luna se completa + tu tarjeta del mes", ic: "luna", c: "#B48EAD" },
+  { d: "6", t: "Cierre", desc: "Tu luna se completa + tu tarjeta de la semana", ic: "luna", c: "#B48EAD" },
   { d: "7", t: "Descanso", desc: "Domingo libre. Te lo ganaste.", ic: "corazon", c: "#8AA890" },
 ];
 

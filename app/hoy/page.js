@@ -9,7 +9,7 @@ import {
   getUser, getOnboarding, getPais, esHoraDificil, rachaAmable,
   lunaActual, nacio, progresoLunaActual, migrarSesiones,
   sesionActual, sesionActualIdx, sesionCompletadaHoy, semanaCalendario,
-  enGracia, accesoVencido, esFinDeSemana, soloSemana1, cierreDeSemanaHecho,
+  enGracia, accesoVencido, esFinDeSemana, soloSemana1, gateSemana1, esBonusLuna2,
 } from "@/lib/estado";
 import { getModulo } from "@/lib/programa";
 import { NOMBRE_DIA, TOTAL_SESIONES } from "@/lib/semanas";
@@ -31,7 +31,8 @@ export default function Hoy() {
       luna: lunaActual(), nacio: nacio(), prog: progresoLunaActual(),
       dificil: esHoraDificil(), hora: new Date().getHours(), racha: rachaAmable(),
       finde: esFinDeSemana(), gracia: enGracia(), vencido: accesoVencido(),
-      gateS1: soloSemana1() && cierreDeSemanaHecho(1),
+      gateS1: gateSemana1(),
+      bonus: soloSemana1() && esBonusLuna2(ses),
     });
   }, [router]);
 
@@ -71,8 +72,8 @@ export default function Hoy() {
       ) : listo.gateS1 ? (
         <div className="card card-luna stack center" style={{ marginTop: 20 }}>
           <span className="ico" style={{ color: "var(--luna)" }}><Icon name="brillo" size={30} /></span>
-          <h2 className="h2">Tu primer mes está completo</h2>
-          <p className="muted">{habla(pais, "Ya empezaste a renacer. Te quedan 8 lunas — y tus US$ 17 se descuentan si seguís esta semana.")}</p>
+          <h2 className="h2">Tu primera semana está completa</h2>
+          <p className="muted">{habla(pais, "Ya empezaste a renacer, y te llevaste tu clase de regalo de la Luna 2. Te quedan 8 lunas — y tus US$ 17 se descuentan si seguís esta semana.")}</p>
           <Link href="/crecer" className="btn btn-primary btn-lg">Quiero seguir mi camino</Link>
         </div>
       ) : descansa ? (
@@ -97,7 +98,7 @@ export default function Hoy() {
           {ses && (
             <div className="card card-luna">
               <div className="pill pill-luna" style={{ marginBottom: 10 }}>
-                {ses.nacimiento ? "El Nacimiento" : `Micro-sesión ${listo.idx + 1} de ${TOTAL_SESIONES} · ${NOMBRE_DIA[ses.tipo]}`}
+                {listo.bonus ? "De regalo · tu clase de la Luna 2" : ses.nacimiento ? "El Nacimiento" : `Micro-sesión ${listo.idx + 1} de ${TOTAL_SESIONES} · ${NOMBRE_DIA[ses.tipo]}`}
               </div>
               <h2 className="h2" style={{ color: "var(--luna)" }}>{modSemana?.nombre}</h2>
               <p className="tiny" style={{ marginTop: 2 }}>Semana {ses.semana} · Día {ses.dia} de tu luna</p>
@@ -109,7 +110,7 @@ export default function Hoy() {
                   : ses.tipo === "registro"
                   ? "Hoy registrás tu primer cambio de la semana. Ese registro es tuyo y queda."
                   : ses.tipo === "cierre"
-                  ? (ses.nacimiento ? "Llegaste. Hoy nace la nueva vos." : habla(pais, "Hoy cerrás tu mes: mirás cómo salís, recibís tu tarjeta, y tu luna se completa."))
+                  ? (ses.nacimiento ? "Llegaste. Hoy nace la nueva vos." : habla(pais, "Hoy cerrás tu semana: mirás cómo salís, recibís tu tarjeta, y tu luna se completa."))
                   : habla(listo.pais, modSemana?.intro || "")}
               </p>
             </div>

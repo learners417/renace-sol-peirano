@@ -7,7 +7,7 @@ import { Luna } from "@/components/Luna";
 import {
   getUser, getPais, marcarPaso, registrarCheckin, agregarDiario, guardarSemilla,
   caminoCompleto, sesionActual, sesionActualIdx, marcarSesion, sesionPermitida,
-  guardarCierreSemana, soloSemana1, agregarHito, migrarSesiones,
+  guardarCierreSemana, soloSemana1, esBonusLuna2, agregarHito, migrarSesiones,
   nivelArea, baseDeArea, semanasCompletas,
 } from "@/lib/estado";
 import { secuenciaVideos, getModulo, semillaPorIndice } from "@/lib/programa";
@@ -121,7 +121,7 @@ export default function Ritual() {
     if (PASOS.includes("semilla")) guardarSemilla(semillaTexto.trim() || habla(pais, semilla));
     if (ses.tipo === "cierre") {
       if (cierreValor) guardarCierreSemana(ses.semana, cierreValor);
-      if (logroPeso) agregarHito({ texto: notaDiario || `Cerré mi mes ${ses.semana}`, area: luna, peso: logroPeso, foto });
+      if (logroPeso) agregarHito({ texto: notaDiario || `Cerré mi semana ${ses.semana}`, area: luna, peso: logroPeso, foto });
     }
     if (ses.tipo === "registro" && logroPeso) {
       agregarHito({ texto: notaDiario || `Mi primer cambio de la semana ${ses.semana}`, area: luna, peso: logroPeso, foto });
@@ -131,7 +131,8 @@ export default function Ritual() {
   function terminar() {
     commit();
     if (caminoCompleto()) { router.replace("/graduacion"); return; }
-    if (ses.tipo === "cierre" && ses.semana === 1 && soloSemana1()) { router.replace("/crecer"); return; }
+    // Semana 1: al cerrar la semana la mandamos a su clase de regalo; el paywall es después de esa clase.
+    if (soloSemana1() && esBonusLuna2(ses)) { router.replace("/crecer"); return; }
     router.replace("/hoy");
   }
   function continuar() {
@@ -360,8 +361,8 @@ export default function Ritual() {
 
         {cur === "encuesta" && (
           <div className="stack">
-            <div className="eyebrow">{ses.nacimiento ? "Tu última mirada" : `Cierre de tu mes ${ses.semana}`}</div>
-            <h2 className="h2">{areaSemana.label}: ¿cómo salís de este mes?</h2>
+            <div className="eyebrow">{ses.nacimiento ? "Tu última mirada" : `Cierre de tu semana ${ses.semana}`}</div>
+            <h2 className="h2">{areaSemana.label}: ¿cómo salís de esta semana?</h2>
             <p className="tiny">Del 1 al 10, con honestidad y sin juicio. Es tu foto de hoy.</p>
             <div className="grid-2" style={{ gridTemplateColumns: "repeat(5,1fr)", gap: 8 }}>
               {Array.from({ length: 10 }).map((_, i) => {
@@ -374,7 +375,7 @@ export default function Ritual() {
 
         {cur === "logro" && (
           <div className="stack">
-            <div className="eyebrow">Tu logro del mes</div>
+            <div className="eyebrow">Tu logro de la semana</div>
             <h2 className="h2">¿Cuánto creciste en {areaSemana.label.toLowerCase()}?</h2>
             <div className="grid-2" style={{ gridTemplateColumns: "repeat(3,1fr)", gap: 8 }}>
               {PESOS.map((x) => (
@@ -383,15 +384,15 @@ export default function Ritual() {
                 </button>
               ))}
             </div>
-            <textarea className="field" style={{ minHeight: 60 }} value={notaDiario} onChange={(e) => setNotaDiario(e.target.value)} placeholder="¿Qué cambió de verdad este mes? (opcional)" />
+            <textarea className="field" style={{ minHeight: 60 }} value={notaDiario} onChange={(e) => setNotaDiario(e.target.value)} placeholder="¿Qué cambió de verdad esta semana? (opcional)" />
             <EvidenciaCard pais={pais} foto={foto} setFoto={setFoto} fileRef={fileRef} />
             <button className="btn btn-ghost ico-row" style={{ justifyContent: "center" }} onClick={() => setTarjeta(tarjetaLuna({ numero: ses.semana, nombreLuna: mod?.nombre || "", areaLabel: areaSemana.label, areaColor: areaSemana.color, nivelArea: nivelArea(luna), base: baseDeArea(luna) }))}>
-              <Icon name="compartir" size={18} /> Mi tarjeta del mes
+              <Icon name="compartir" size={18} /> Mi tarjeta de la semana
             </button>
             {tarjeta && (
               <div className="card stack">
-                <img src={tarjeta} alt="Tu mes" style={{ width: "100%", borderRadius: "var(--r-1)" }} />
-                <button className="btn btn-primary ico-row" style={{ justifyContent: "center" }} onClick={() => descargar(tarjeta, `mes-${ses.semana}-renacimiento.png`)}><Icon name="descargar" size={18} /> Descargar</button>
+                <img src={tarjeta} alt="Tu semana" style={{ width: "100%", borderRadius: "var(--r-1)" }} />
+                <button className="btn btn-primary ico-row" style={{ justifyContent: "center" }} onClick={() => descargar(tarjeta, `semana-${ses.semana}-renacimiento.png`)}><Icon name="descargar" size={18} /> Descargar</button>
               </div>
             )}
           </div>
@@ -423,7 +424,7 @@ export default function Ritual() {
           <div className="stack center">
             <div className="luna-hero"><Luna fase={ses.tipo === "cierre" ? ses.semana / 9 : 0.6} size={140} /></div>
             <h2 className="h1" style={{ color: "var(--luna)" }}>
-              {ses.nacimiento ? "Renaciste" : ses.tipo === "cierre" ? `Tu mes ${ses.semana} está completo` : t("listoHoy", pais)}
+              {ses.nacimiento ? "Renaciste" : ses.tipo === "cierre" ? `Tu semana ${ses.semana} está completa` : t("listoHoy", pais)}
             </h2>
             <p className="lead">{ses.nacimiento ? "Nueve meses para nacer. Nueve semanas para renacer. Llegaste." : ses.tipo === "cierre" ? "Tu luna creció. Descansá el fin de semana: te lo ganaste." : t("aVivir", pais)}</p>
             {seg >= 60 && <p className="tiny">Tu sesión de hoy: <b className="num" style={{ color: "var(--luna)" }}>{Math.round(seg / 60)} min</b>{habla(pais, " para vos.")}</p>}
