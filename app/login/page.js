@@ -36,7 +36,7 @@ export default function Login() {
     <div className="full">
       <div className="kick center" style={{ marginBottom: 12 }}>Método R.E.N.A.C.E.</div>
       <h1 className="h1 center" style={{ fontSize: 36 }}>Bienvenida a tu camino</h1>
-      <p className="sub center" style={{ margin: "10px 0 28px" }}>12 semanas para volver a vos. 10 minutos por día.</p>
+      <p className="sub center" style={{ margin: "10px 0 28px" }}>Nueve lunas para volver a vos.</p>
       <form onSubmit={entrar}>
         <div className="field"><label>Tu nombre</label>
           <input value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Tu nombre" required /></div>
