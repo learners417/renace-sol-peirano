@@ -1,0 +1,52 @@
+/* Estilos de la página de venta. Usa los colores y tipografías de app/globals.css. */
+
+.seccion { margin-top: 64px; }
+.titulo { font-variant-numeric: lining-nums; font-family: var(--serif); font-weight: 600; font-size: 2rem; line-height: 1.12; letter-spacing: -.01em; margin-top: 8px; }
+.titulo em, .h1hero em { color: var(--luna); font-style: italic; }
+.h1hero { font-family: var(--serif); font-weight: 600; font-size: 2.45rem; line-height: 1.06; letter-spacing: -.015em; }
+
+.hechos { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.hechos span { font-size: .8rem; font-weight: 700; color: var(--ink-2); background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-full); padding: 6px 12px; }
+
+/* Teléfono */
+.telefono { width: 100%; border-radius: 38px; border: 7px solid #2E2836; background: #2E2836; box-shadow: 0 30px 60px -24px rgba(46,36,66,.45); overflow: hidden; }
+.telefono img { display: block; width: 100%; height: auto; border-radius: 31px; }
+.escena { position: relative; margin-top: 34px; display: flex; justify-content: center; }
+.escena::before { content: ""; position: absolute; width: 330px; height: 330px; border-radius: 50%; top: 40px; background: radial-gradient(circle at 35% 30%, #F4EEFA, #E3D8EF 70%); }
+.principal { position: relative; width: 236px; }
+
+/* Carrusel de pantallas */
+.riel { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 18px 18px; margin: 14px -18px 0; scrollbar-width: none; }
+.riel::-webkit-scrollbar { display: none; }
+.pantalla { flex: 0 0 218px; scroll-snap-align: center; }
+.pantalla h3 { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; line-height: 1.15; margin-top: 14px; }
+.pantalla p { font-size: .9rem; color: var(--ink-2); margin-top: 4px; }
+.pista { font-size: .78rem; font-weight: 700; color: var(--ink-3); text-align: center; }
+
+/* Semana 1, día por día */
+.dias { list-style: none; margin: 18px 0 0; padding: 0; }
+.dia { display: grid; grid-template-columns: 52px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--hairline); align-items: start; }
+.dia:last-child { border-bottom: 0; }
+.numero { font-variant-numeric: lining-nums; width: 44px;height: 44px; border-radius: 50%; background: var(--luna-wash); color: var(--luna); font-family: var(--serif); font-size: 1.35rem; font-weight: 700; display: grid; place-items: center; }
+.libre .numero { background: #FBF4E4; color: #A8842F; }
+.dia b { display: block; font-weight: 800; }
+.dia span { color: var(--ink-2); font-size: .93rem; }
+
+/* Sol */
+.retrato { position: relative; margin-top: 18px; border-radius: 200px 200px var(--r-2) var(--r-2); overflow: hidden; box-shadow: var(--sh-2); }
+.retrato img { display: block; width: 100%; height: auto; }
+.firma { font-family: var(--serif); font-size: 1.55rem; font-weight: 600; margin-top: 18px; }
+
+/* Oferta */
+.lista { list-style: none; margin: 0; padding: 0; }
+.lista li { position: relative; padding: 9px 0 9px 28px; }
+.lista li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(90deg, var(--oro) 55%, #F3E6C4 55%); }
+.precio { font-family: var(--serif); font-size: 3.1rem; font-weight: 700; color: #A8842F; line-height: 1; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+
+/* Barra fija */
+.barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(251,247,242,.94); backdrop-filter: blur(10px); border-top: 1px solid var(--hairline); transform: translateY(110%); visibility: hidden; transition: transform .3s ease, visibility .3s; }
+.barraVisible { transform: translateY(0); visibility: visible; }
+.barraDentro { max-width: 430px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.barraDentro b { display: block; font-size: .95rem; }
+.barraDentro small { color: var(--ink-2); }
+.barraBoton { background: var(--luna); color: #fff; font-weight: 800; border-radius: var(--r-full); padding: 13px 22px; text-decoration: none; white-space: nowrap; }
