@@ -40,6 +40,17 @@ La app se adapta al país elegido en el onboarding: voseo (AR/UY) o neutro (rest
 4. `/crecer` con la escalera real: El Camino US$ 87 y Acompañada US$ 387 (US$ 70 y US$ 370 para quien ya pagó la Semana 1). Integral salió de la escalera.
 5. El plan Semana 1 desbloquea además la primera clase de la Luna 2, de regalo. El paywall aparece recién después de esa clase.
 
+## Rama `arreglos-dic` (4 dic 2026): lista para pautar
+1. **`/empezar`**: página pública de venta para quien llega desde el anuncio. Lleva al pago de la Semana 1
+   (`NEXT_PUBLIC_LINK_SEMANA1`; si falta, usa el pago de GHL). Voseo en Argentina y Uruguay, neutro en el resto.
+   Falta de Sol: su foto, su historia y testimonios (hoy la página no los inventa).
+2. **Píxel de Meta** (`lib/pixel.js`): se enciende al cargar `NEXT_PUBLIC_META_PIXEL_ID` en Vercel. Solo en `/empezar`:
+   PageView, ViewContent e InitiateCheckout. La compra se avisa desde la página de gracias de GHL.
+3. **Promesa única**: nueve semanas de programa, sesiones de 15 a 30 minutos, doce semanas de acceso.
+   Se corrigió la pantalla vieja de `/login` (decía 12 semanas y 10 minutos).
+4. **Enlaces de mejora**: cargados en Vercel el 4 dic (`NEXT_PUBLIC_LINK_CAMINO`, `_CAMINO_CREDITO`, `_ACOMP`,
+   `_ACOMP_CREDITO`). Toman efecto con el próximo despliegue de producción.
+
 ## Lo único pendiente técnico: Supabase
 Progreso en la nube + memoria de Serena + validación de códigos de un solo uso. Todo lo demás es funcional hoy.
 
