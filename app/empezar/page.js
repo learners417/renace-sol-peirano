@@ -17,7 +17,8 @@ function esVoseo() {
   try {
     const zona = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
     const idioma = (navigator.language || "").toLowerCase();
-    return /Argentina|Montevideo/.test(zona) || /-(ar|uy)$/.test(idioma);
+    // Chrome suele informar los nombres viejos (America/Buenos_Aires, America/Cordoba…), no America/Argentina/…
+    return /Argentina|Buenos_Aires|Cordoba|Rosario|Catamarca|Jujuy|Mendoza|Montevideo/.test(zona) || /-(ar|uy)$/.test(idioma);
   } catch { return false; }
 }
 
